@@ -146,8 +146,11 @@ export class EnhancedDropdownOption extends LitElement {
 
         <div class="content">
           <div
-            class="menu-item-inner-el icon-container"
-            style=${this.hasIcon ? '' : 'display:none'}
+            class=${classMap({
+              'menu-item-inner-el': true,
+              'icon-container': true,
+              'icon-container--hidden': !this.hasIcon,
+            })}
           >
             <slot name="icon" @slotchange=${this.onIconSlotChange}></slot>
           </div>

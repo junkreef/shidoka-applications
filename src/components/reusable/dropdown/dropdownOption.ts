@@ -149,12 +149,12 @@ export class DropdownOption extends LitElement {
         ${this.hasIcon
           ? html`<slot
               name="icon"
-              style="display:flex"
+              class="icon-slot"
               @slotchange=${(e: any) => this.handleIconSlotChange(e)}
             ></slot>`
           : html`<slot
               name="icon"
-              style="display:none"
+              class="icon-slot icon-slot--hidden"
               @slotchange=${(e: any) => this.handleIconSlotChange(e)}
             ></slot>`}
         ${this.selected && !this.multiple

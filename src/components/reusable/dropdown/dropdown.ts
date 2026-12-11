@@ -602,7 +602,7 @@ export class Dropdown extends FormMixin(LitElement) {
                         @click=${(e: Event) => this.handleClearMultiple(e)}
                       >
                         ${selectedCount}
-                        <span style="display:flex;" class="clear-multiple-icon">
+                        <span class="clear-multiple-icon">
                           ${unsafeSVG(clearIcon)}
                         </span>
                       </button>
@@ -649,7 +649,6 @@ export class Dropdown extends FormMixin(LitElement) {
                 upwards: this._openUpwards,
                 fixed: this._fixedPosition,
               })}
-              style="min-width: ${this.menuMinWidth};"
               aria-hidden=${!this.open}
               @keydown=${this.handleListKeydown}
               @blur=${this.handleListBlur}
@@ -767,7 +766,7 @@ export class Dropdown extends FormMixin(LitElement) {
                   description=${this._textStrings.clearAll}
                   @click=${(e: Event) => this.handleClear(e)}
                 >
-                  <span style="display:flex;">${unsafeSVG(clearIcon)}</span>
+                  <span class="clear-icon">${unsafeSVG(clearIcon)}</span>
                 </kyn-button>
               `
             : null}
@@ -1973,6 +1972,12 @@ export class Dropdown extends FormMixin(LitElement) {
 
   override updated(changedProps: PropertyValues) {
     super.updated(changedProps);
+
+    if (changedProps.has('menuMinWidth')) {
+      // through the CSSOM: a style attribute (also styleMap's first render)
+      // is blocked by a CSP without 'unsafe-inline' for style-src-attr
+      this.listboxEl?.style.setProperty('min-width', this.menuMinWidth);
+    }
 
     if (changedProps.has('readonly')) {
       this.clearMultipleEl?.classList.toggle('is-readonly', this.readonly);
