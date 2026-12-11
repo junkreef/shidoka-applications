@@ -294,3 +294,7 @@ kyn-link::part(link) {
 #notificationType {
   @include visibility.sr-only;
 }
+
+.hidden-slot {
+  display: none;
+}

@@ -268,8 +268,8 @@ export class Notification extends LitElement {
             <slot @slotchange="${this._handleSlotChange}"></slot>
           </div>`
         : html`<slot
+            class="hidden-slot"
             @slotchange="${this._handleSlotChange}"
-            style="display: none;"
           ></slot>`}
 
       <div class="notification-content-wrapper">
