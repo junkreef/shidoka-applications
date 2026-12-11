@@ -144,7 +144,12 @@ export class Modal extends LitElement {
         class="${classMap(classes)}"
         aria-labelledby="dialogLabel"
         tabindex="-1"
-        @cancel=${(e: Event) => this._closeModal(e, 'cancel')}
+        @cancel=${(e: Event) => {
+          // Keep the native dialog in step with `open`: without this, Esc closes the
+          // <dialog> even when beforeClose vetoes the close (open stays true).
+          e.preventDefault();
+          this._closeModal(e, 'cancel');
+        }}
         @click=${(e: Event) => {
           if (!this.disableBackgroundClick && e.target === this._dialog) {
             this._closeModal(e, 'cancel');
