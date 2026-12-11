@@ -215,10 +215,10 @@ export class TextInput extends FormMixin(LitElement) {
                     : this._togglePasswordVisibility}
                 >
                   <span
-                    class=${this.size === 'sm' || this.size === 'xs'
+                    class="button-icon ${this.size === 'sm' ||
+                    this.size === 'xs'
                       ? '.small_icon'
-                      : ''}
-                    style="display:flex;"
+                      : ''}"
                     slot="icon"
                   >
                     ${this.passwordVisible
@@ -239,8 +239,9 @@ export class TextInput extends FormMixin(LitElement) {
                   @click=${() => this._handleClear()}
                 >
                   <span
-                    class=${this.size === 'sm' ? 'small_icon' : ''}
-                    style="display:flex;"
+                    class="button-icon ${this.size === 'sm'
+                      ? 'small_icon'
+                      : ''}"
                     slot="icon"
                   >
                     ${unsafeSVG(clearIcon)}

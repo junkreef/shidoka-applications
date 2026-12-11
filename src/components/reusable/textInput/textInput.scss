@@ -140,6 +140,10 @@ input[type='password']::-ms-clear {
   height: 20px;
 }
 
+.button-icon {
+  display: flex;
+}
+
 .small_icon > svg {
   width: 14px;
   height: 14px;
