@@ -390,8 +390,7 @@ export class Search extends LitElement {
 
     const iconTemplate = showHistoryIcon
       ? html`<span
-          class=${this.size === 'sm' ? 'small_icon' : ''}
-          style="display:flex"
+          class="history-icon ${this.size === 'sm' ? 'small_icon' : ''}"
           >${unsafeSVG(historyIcon)}</span
         >`
       : null;

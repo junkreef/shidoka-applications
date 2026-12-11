@@ -105,6 +105,10 @@ span[slot='icon'] {
   color: var(--kd-color-text-level-secondary);
 }
 
+.history-icon {
+  display: flex;
+}
+
 .small_icon > svg {
   width: 14px;
   height: 14px;
