@@ -170,6 +170,11 @@ export class Link extends LitElement {
       return;
     }
 
+    // Without an href the anchor points at `javascript:void(0)`. Following it
+    // does nothing, but a strict CSP (script-src without 'unsafe-inline')
+    // reports a violation every time. Cancel the default action instead.
+    if (!this.href) e.preventDefault();
+
     const event = new CustomEvent('on-click', {
       detail: { href: this.href, origEvent: e },
     });
