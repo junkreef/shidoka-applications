@@ -166,7 +166,7 @@ export class TableHeaderRow extends TableRow {
                         ${this.selectAllTooltipText
                           ? html`
                               <kyn-tooltip slot="tooltip">
-                                <span slot="anchor" style="display:flex"
+                                <span slot="anchor" class="tooltip-anchor"
                                   >${unsafeSVG(infoIcon)}</span
                                 >
                                 ${this.selectAllTooltipText}
