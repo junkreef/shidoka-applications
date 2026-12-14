@@ -16,7 +16,7 @@ import arrowUpIcon from '@kyndryl-design-system/shidoka-icons/svg/monochrome/16/
 import styles from './table-header.scss?inline';
 
 import { SORT_DIRECTION, TABLE_CELL_ALIGN } from './defs';
-import { debounce } from '../../..';
+import { debounce } from '../../../common/helpers/helpers';
 
 /**
  * `kyn-th` Web Component.
