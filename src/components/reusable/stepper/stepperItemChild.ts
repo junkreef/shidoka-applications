@@ -75,7 +75,6 @@ export class StepperItemChild extends LitElement {
             class="${this.progress === 100
               ? 'child-step-progress-line-completed'
               : ''} child-step-progress-line"
-            style="height:${this.progress}%;"
           ></div>
         </div>
         <!-- Child Icon -->
@@ -133,6 +132,12 @@ export class StepperItemChild extends LitElement {
     if (changedProps.has('childState')) {
       this.progress = this.getProgressValue();
     }
+
+    // Applied through the CSSOM: a style attribute in the template violates a
+    // strict CSP (style-src-attr).
+    this.renderRoot
+      ?.querySelector<HTMLElement>('.child-step-progress-line')
+      ?.style.setProperty('height', `${this.progress}%`);
   }
 
   private getProgressValue(): number {

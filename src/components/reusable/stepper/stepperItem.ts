@@ -249,7 +249,6 @@ export class StepperItem extends LitElement {
                   class="${this.progress === 100
                     ? 'progressbar-completed'
                     : ''} progressbar"
-                  style="width:${this.progress}%;"
                 ></div>
               </div>`}
 
@@ -306,7 +305,6 @@ export class StepperItem extends LitElement {
                   class="${this.progress === 100
                     ? 'vertical-progress-line-completed'
                     : ''} vertical-progress-line"
-                  style="height:${this.progress}%;"
                 ></div>
               </div>`}
           <!-- Step icons -->
@@ -424,6 +422,8 @@ export class StepperItem extends LitElement {
       this.progress = this.getProgressValue();
     }
 
+    this._applyProgress();
+
     if (
       changedProps.has('stepState') ||
       changedProps.has('stepSize') ||
@@ -431,6 +431,18 @@ export class StepperItem extends LitElement {
     ) {
       this._updateChildren();
     }
+  }
+
+  // The progress is applied through the CSSOM (not a style attribute written by
+  // the template), so it works under a strict CSP (style-src without
+  // 'unsafe-inline'; element.style is exempt from style-src-attr).
+  private _applyProgress() {
+    const bar = this.renderRoot?.querySelector<HTMLElement>('.progressbar');
+    bar?.style.setProperty('width', `${this.progress}%`);
+    const line = this.renderRoot?.querySelector<HTMLElement>(
+      '.vertical-progress-line'
+    );
+    line?.style.setProperty('height', `${this.progress}%`);
   }
 
   private _handleChildSlotChange() {
